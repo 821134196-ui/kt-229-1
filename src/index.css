@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800;
+    background-image: 
+      radial-gradient(circle at 1px 1px, rgba(30, 58, 95, 0.05) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+}
+
+@layer components {
+  .industrial-card {
+    @apply bg-white border border-slate-200 rounded-lg shadow-sm;
+    @apply hover:shadow-md transition-all duration-200;
+    @apply border-t-2 border-t-industrial-700;
+  }
+
+  .metric-card {
+    @apply industrial-card p-5;
+    @apply relative overflow-hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-24 h-24;
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, transparent 50%);
+    border-radius: 0 0 0 100%;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .status-running {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+
+  .status-stopped {
+    @apply bg-red-50 text-red-700 border border-red-200;
+  }
+
+  .status-idle {
+    @apply bg-amber-50 text-amber-700 border border-amber-200;
+  }
+
+  .status-maintenance {
+    @apply bg-violet-50 text-violet-700 border border-violet-200;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg;
+    @apply text-slate-600 hover:bg-industrial-50 hover:text-industrial-800;
+    @apply transition-all duration-200;
+  }
+
+  .nav-item-active {
+    @apply bg-industrial-100 text-industrial-900 font-medium;
+    @apply border-l-4 border-l-industrial-700;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-industrial-800 text-white rounded-lg;
+    @apply hover:bg-industrial-700 active:bg-industrial-900;
+    @apply transition-colors duration-200 font-medium;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-white text-slate-700 border border-slate-300 rounded-lg;
+    @apply hover:bg-slate-50 active:bg-slate-100;
+    @apply transition-colors duration-200 font-medium;
+  }
+
+  .data-table {
+    @apply w-full border-collapse;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider;
+    @apply bg-slate-50 border-b border-slate-200;
+  }
+
+  .data-table td {
+    @apply px-4 py-3 text-sm text-slate-800 border-b border-slate-100;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-slate-50;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-slate-200 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .gauge-container {
+    @apply relative;
+  }
+
+  .gauge-value {
+    @apply absolute inset-0 flex flex-col items-center justify-center;
+  }
+
+  .timeline-segment {
+    @apply h-8 rounded-sm transition-all duration-200;
+    @apply hover:opacity-80 cursor-pointer;
+  }
+
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm bg-slate-900 text-white rounded-lg;
+    @apply shadow-lg border border-slate-700;
+    @apply pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .font-mono-numeric {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(30, 58, 95, 0.3);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(30, 58, 95, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 58, 95, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .animate-stagger-1 { animation-delay: 50ms; }
+  .animate-stagger-2 { animation-delay: 100ms; }
+  .animate-stagger-3 { animation-delay: 150ms; }
+  .animate-stagger-4 { animation-delay: 200ms; }
+  .animate-stagger-5 { animation-delay: 250ms; }
+  .animate-stagger-6 { animation-delay: 300ms; }
+}
